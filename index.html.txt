@@ -1,0 +1,294 @@
+
+# Create shop.html - Shop Page
+shop_html = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop premium fashion at Luxe Fashion. Browse our collection of luxury clothing, accessories, and more.">
+    <title>Shop | Luxe Fashion</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-content">
+            <h2>Luxe <span>Fashion</span></h2>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">Luxe <span>Fashion</span></a>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html" class="active">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <div class="nav-icons">
+                <button class="search-icon" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="cart.html" class="cart-icon" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <button class="close-menu"><i class="fas fa-times"></i></button>
+        <a href="index.html" class="logo">Luxe <span>Fashion</span></a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart</a></li>
+        </ul>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal">
+        <div class="search-container">
+            <button class="close-search"><i class="fas fa-times"></i></button>
+            <div class="search-input-wrapper">
+                <input type="text" id="search-input" placeholder="Search for products..." autocomplete="off">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quick-view-modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Shop Hero -->
+    <section class="shop-hero">
+        <h1>Our <span style="color: var(--color-gold);">Collection</span></h1>
+        <p>Discover our curated selection of premium fashion</p>
+    </section>
+
+    <!-- Shop Controls -->
+    <div class="shop-controls">
+        <div class="controls-container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="men">Men</button>
+                <button class="filter-btn" data-filter="women">Women</button>
+                <button class="filter-btn" data-filter="new">New Arrivals</button>
+                <button class="filter-btn" data-filter="jackets">Jackets</button>
+                <button class="filter-btn" data-filter="shirts">Shirts</button>
+                <button class="filter-btn" data-filter="dresses">Dresses</button>
+                <button class="filter-btn" data-filter="shoes">Shoes</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span class="results-count" id="results-count">Showing all products</span>
+                <select class="sort-select" id="sort-select">
+                    <option value="">Sort by</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="popularity">Most Popular</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Grid -->
+    <section class="shop-section">
+        <div class="shop-grid" id="shop-products">
+            <!-- Products loaded via JS -->
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <h2 class="animate-on-scroll">Join Our <span style="color: var(--color-gold);">Newsletter</span></h2>
+        <p class="animate-on-scroll">Subscribe to receive updates, access to exclusive deals, and more.</p>
+        <form class="newsletter-form animate-on-scroll" id="newsletter-form">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <a href="index.html" class="logo" style="color: var(--color-white); display: inline-block; margin-bottom: 1rem;">Luxe <span>Fashion</span></a>
+                <p style="color: var(--color-gray-light); line-height: 1.7; margin-bottom: 1rem;">Redefining luxury fashion with premium quality and timeless elegance since 2011.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="shop.html?category=men">Men</a></li>
+                    <li><a href="shop.html?category=women">Women</a></li>
+                    <li><a href="shop.html?category=new">New Arrivals</a></li>
+                    <li><a href="shop.html?category=jackets">Jackets</a></li>
+                    <li><a href="shop.html?category=dresses">Dresses</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem; color: var(--color-gold);"></i> 123 Fashion Ave, New York, NY 10001</p>
+                <p><i class="fas fa-phone" style="margin-right: 0.5rem; color: var(--color-gold);"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-envelope" style="margin-right: 0.5rem; color: var(--color-gold);"></i> hello@luxefashion.com</p>
+                <p><i class="fas fa-clock" style="margin-right: 0.5rem; color: var(--color-gold);"></i> Mon - Sat: 9AM - 8PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Luxe Fashion. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        let currentFilter = 'all';
+        let currentSort = '';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check URL params for category filter
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryParam = urlParams.get('category');
+            if (categoryParam) {
+                currentFilter = categoryParam;
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.filter === categoryParam);
+                });
+            }
+            
+            renderProducts();
+            
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderProducts();
+                });
+            });
+            
+            // Sort select
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                renderProducts();
+            });
+        });
+
+        function renderProducts() {
+            const container = document.getElementById('shop-products');
+            const filtered = filterProducts({
+                category: currentFilter,
+                sort: currentSort
+            });
+            
+            document.getElementById('results-count').textContent = 
+                `Showing ${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-search"></i>
+                        <h3>No products found</h3>
+                        <p>Try adjusting your filters or search criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filtered.map(product => `
+                <div class="product-card animate-on-scroll">
+                    <div class="product-image">
+                        ${product.isNew ? '<span class="product-badge">New</span>' : ''}
+                        <button class="wishlist-btn" data-id="${product.id}" aria-label="Add to wishlist">
+                            <i class="${wishlist.isInWishlist(product.id) ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
+                        <img src="${product.image}" alt="${product.name}" loading="lazy">
+                        <button class="quick-view-btn" onclick="openQuickView(${product.id})">Quick View</button>
+                    </div>
+                    <div class="product-info">
+                        <h3><a href="product.html?id=${product.id}">${product.name}</a></h3>
+                        <div class="product-rating">
+                            <span class="stars">${generateStars(product.rating)}</span>
+                            <span>(${product.reviews})</span>
+                        </div>
+                        <p class="product-price">$${product.price.toFixed(2)}</p>
+                        <button class="add-to-cart" onclick="addToCartFromListing(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            initWishlistButtons();
+        }
+
+        function addToCartFromListing(productId) {
+            const product = getProductById(productId);
+            if (product) {
+                const defaultSize = product.sizes[Math.floor(product.sizes.length / 2)];
+                cart.addItem(product, defaultSize);
+            }
+        }
+    </script>
+</body>
+</html>
+'''
+
+with open("/mnt/agents/output/luxe-fashion/shop.html", "w") as f:
+    f.write(shop_html)
+
+print("shop.html created successfully!")
